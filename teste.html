@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pt"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Conexa Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<style type="text/tailwindcss">
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .profile-dropdown {
+            display: none;
+        }
+        .profile-button:focus-within .profile-dropdown {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+<div class="min-h-screen flex flex-col">
+<header class="bg-white border-b">
+<div class="container mx-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center space-x-8">
+<h1 class="text-xl font-bold text-gray-900">Conexa Dashboard</h1>
+<nav class="hidden md:flex items-center space-x-6">
+<a class="text-gray-600 hover:text-gray-900 font-medium border-b-2 border-transparent hover:border-gray-900" href="#">Visão Geral Administrativa</a>
+<a class="text-gray-600 hover:text-gray-900" href="#">Análise de Vendas</a>
+<a class="text-gray-600 hover:text-gray-900" href="#">Gestão de Espaços</a>
+<a class="text-gray-600 hover:text-gray-900" href="#">Insights de Marketing</a>
+<a class="text-gray-600 hover:text-gray-900" href="#">Configurações</a>
+</nav>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative">
+<input class="bg-gray-100 rounded-lg py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-gray-300 w-48" placeholder="Procurar..." type="text"/>
+<span class="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</span>
+</div>
+<div class="relative profile-button">
+<button class="relative">
+<img alt="Avatar do usuário" class="w-10 h-10 rounded-full" src="https://lh3.googleusercontent.com/a/ACg8ocK82tC45c8rB33lYk9t291q2A0x_pPmaDxJ5t_g2w8S=s96-c"/>
+</button>
+<div class="profile-dropdown absolute right-0 mt-2 w-80 bg-white rounded-lg shadow-xl z-20 p-6">
+<div class="flex flex-col items-center">
+<div class="relative mb-4">
+<img alt="Avatar do usuário" class="w-24 h-24 rounded-full" src="https://lh3.googleusercontent.com/a/ACg8ocK82tC45c8rB33lYk9t291q2A0x_pPmaDxJ5t_g2w8S=s96-c"/>
+<button class="absolute bottom-0 right-0 bg-gray-800 text-white rounded-full p-1.5 hover:bg-gray-700">
+<span class="material-symbols-outlined text-sm">
+                                            edit
+                                        </span>
+</button>
+</div>
+<div class="flex items-center space-x-2">
+<input class="text-center text-lg font-semibold text-gray-800 border-none p-1 rounded-md focus:ring-2 focus:ring-gray-300 focus:outline-none bg-transparent hover:bg-gray-100" type="text" value="Maria Eduarda"/>
+</div>
+<p class="text-sm text-gray-500 mb-6">maria.eduarda@conexa.com</p>
+<div class="w-full">
+<p class="text-sm font-medium text-gray-700 mb-2">Escolha seu avatar</p>
+<div class="flex justify-between mb-4">
+<img alt="Avatar 1" class="w-12 h-12 rounded-full cursor-pointer border-2 border-transparent hover:border-gray-400" src="https://lh3.googleusercontent.com/a/ACg8ocL_wmyr8qQZkL0-nO6xXUv4j-X_UvU=s96-c"/>
+<img alt="Avatar 2" class="w-12 h-12 rounded-full cursor-pointer border-2 border-transparent hover:border-gray-400" src="https://lh3.googleusercontent.com/a/ACg8ocKk9-g4-B03-6_tI5kU-w-d-X_u=s96-c"/>
+<img alt="Avatar 3" class="w-12 h-12 rounded-full cursor-pointer border-2 border-gray-400" src="https://lh3.googleusercontent.com/a/ACg8ocK82tC45c8rB33lYk9t291q2A0x_pPmaDxJ5t_g2w8S=s96-c"/>
+<img alt="Avatar 4" class="w-12 h-12 rounded-full cursor-pointer border-2 border-transparent hover:border-gray-400" src="https://lh3.googleusercontent.com/a/ACg8ocK_g-w_u-d-x=s96-c"/>
+</div>
+</div>
+<button class="w-full text-center py-2 px-4 border border-dashed border-gray-300 rounded-lg text-sm text-gray-600 hover:bg-gray-50 mb-4">
+                                    Fazer upload de foto
+                                </button>
+<button class="w-full bg-gray-800 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-700 transition duration-300">
+                                    Salvar Alterações
+                                </button>
+<a class="text-sm text-gray-500 hover:text-gray-700 mt-4" href="#">Sair</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow container mx-auto px-6 py-8">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-2xl font-bold text-gray-800">Visão Geral da Empresa</h2>
+<div class="relative">
+<select class="block appearance-none w-full bg-white border border-gray-300 text-gray-700 py-2 px-4 pr-8 rounded-lg leading-tight focus:outline-none focus:bg-white focus:border-gray-500">
+<option>Últimos 30 dias</option>
+<option>Últimos 7 dias</option>
+<option>Este Mês</option>
+<option>Mês Passado</option>
+<option>Este Ano</option>
+<option>Período customizado</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-700">
+<svg class="fill-current h-4 w-4" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z"></path>
+</svg>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<div class="lg:col-span-2">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<div class="flex justify-between items-start">
+<h3 class="text-gray-600 text-sm">Receita</h3>
+<span class="material-icons text-gray-400">attach_money</span>
+</div>
+<p class="text-3xl font-bold mt-2">R$ 150.789,00</p>
+<p class="text-green-500 text-sm mt-1">+12.5% do último mês</p>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<div class="flex justify-between items-start">
+<h3 class="text-gray-600 text-sm">Despesas</h3>
+<span class="material-icons text-gray-400">money_off</span>
+</div>
+<p class="text-3xl font-bold mt-2">R$ 45.321,00</p>
+<p class="text-red-500 text-sm mt-1">+5.2% do último mês</p>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm text-black flex flex-col justify-between">
+<div>
+<h3 class="font-bold font-sans text-lg">Comercial</h3>
+<div class="mt-4 space-y-2">
+<p>Leads Qualificados (78)</p>
+<p>Taxa de Conversão (23%)</p>
+</div>
+</div>
+<div class="w-full bg-gray-200 h-2 mt-4">
+<div class="bg-green-500 h-2" style="width: 23%"></div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<div class="flex justify-between items-start">
+<h3 class="text-gray-600 text-sm">Gestão de Espaços</h3>
+<span class="material-icons text-gray-400">event</span>
+</div>
+<div class="mt-2 space-y-1">
+<p class="text-sm font-medium">Eventos Agendados: <span class="font-bold">12</span></p>
+<p class="text-sm font-medium">Eventos Concluídos: <span class="font-bold">48</span></p>
+<p class="text-sm font-medium">Experiência do Cliente: <span class="font-bold">4.8/5</span></p>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-lg font-semibold">Eventos da Semana</h3>
+<button class="text-gray-600 hover:text-gray-900" title="Sincronizar com Outlook">
+<svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5.11577 3H10.6383V7.32609L5.11577 10.0326V3Z" fill="#0078D4"></path>
+<path d="M11.3618 3H18.8842V10.7609L11.3618 7.82609V3Z" fill="#0078D4"></path>
+<path d="M5.11577 10.7609L10.6383 13.4674V17.7935L5.11577 21V10.7609Z" fill="#0078D4"></path>
+<path d="M11.3618 13.913L18.8842 17.5V10.7609L11.3618 7.82609V13.913Z" fill="#0078D4"></path>
+</svg>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-sm text-left text-gray-500">
+<thead class="text-xs text-gray-700 uppercase bg-gray-50">
+<tr>
+<th class="py-3 px-6" scope="col">
+                                            Dia
+                                        </th>
+<th class="py-3 px-6" scope="col">
+                                            Horário
+                                        </th>
+<th class="py-3 px-6" scope="col">
+                                            Evento
+                                        </th>
+<th class="py-3 px-6" scope="col">
+                                            Participantes
+                                        </th>
+<th class="py-3 px-6" scope="col">
+                                            Valor
+                                        </th>
+</tr>
+</thead>
+<tbody>
+<tr class="bg-white border-b">
+<td class="py-4 px-6 font-medium text-gray-900">Segunda</td>
+<td class="py-4 px-6">09:00 - 11:00</td>
+<td class="py-4 px-6">Workshop de Marketing Digital</td>
+<td class="py-4 px-6">35</td>
+<td class="py-4 px-6">R$ 1.500,00</td>
+</tr>
+<tr class="bg-gray-50 border-b">
+<td class="py-4 px-6 font-medium text-gray-900">Terça</td>
+<td class="py-4 px-6">14:00 - 15:30</td>
+<td class="py-4 px-6">Reunião de Vendas Trimestral</td>
+<td class="py-4 px-6">15</td>
+<td class="py-4 px-6">N/A</td>
+</tr>
+<tr class="bg-white border-b">
+<td class="py-4 px-6 font-medium text-gray-900">Quarta</td>
+<td class="py-4 px-6">10:00 - 12:00</td>
+<td class="py-4 px-6">Palestra sobre Liderança</td>
+<td class="py-4 px-6">50</td>
+<td class="py-4 px-6">R$ 2.000,00</td>
+</tr>
+<tr class="bg-gray-50 border-b">
+<td class="py-4 px-6 font-medium text-gray-900">Quinta</td>
+<td class="py-4 px-6">18:00 - 20:00</td>
+<td class="py-4 px-6">Happy Hour de Networking</td>
+<td class="py-4 px-6">80</td>
+<td class="py-4 px-6">R$ 3.200,00</td>
+</tr>
+<tr class="bg-white">
+<td class="py-4 px-6 font-medium text-gray-900">Sexta</td>
+<td class="py-4 px-6">11:00 - 12:00</td>
+<td class="py-4 px-6">Sessão de Onboarding Novos Clientes</td>
+<td class="py-4 px-6">10</td>
+<td class="py-4 px-6">N/A</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="bg-white p-6 rounded-lg shadow-sm">
+<h3 class="text-lg font-semibold mb-4">Atividade Recente</h3>
+<div class="space-y-6">
+<div class="flex items-start space-x-3">
+<img alt="Avatar do usuário" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyC7reL0SGYvmrSrG4WCCDHfCCLtkRcqyR8VXHJF-VA7igR9_YD-guhwS-vPyzq17BaBm3cr07TYQ2XsETVlKEWS0Yr8Idx8dE_T1z_GW60mI67vX-5gI9S0DdbKs5kYiPdvqAjAN7q2reRWYFUXOZz_PbRML8ecROwWFLHmYvTqL-4uYJidjIbTpeaBAYsw-VnBQaU9NUUuWBMaQmGhn12qAlu0Iyy59oDCaZmg7v1_7iR72HxNgK2zEe3Uttcwo5ppboNWzsyA"/>
+<div>
+<p class="text-sm"><span class="font-medium">João Silva</span> atualizou as permissões do usuário</p>
+<p class="text-xs text-gray-500">há 2 minutos</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<img alt="Avatar do usuário" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCa4S3QOxWoK5ZMwPCyp4quCMGH9vJejJ0Xwe_bMM-BMeyO7lgWzAdohEr2gKUTKdL2yJvZ2eq4qiTgoGm_QklLJ4Mr4UEGy_ZRbkhOamCbb3mEKXuACx9vM6X0wV59MNE-qc8pLUZ0JCGteuhH3m8H1Dm1wgAWLFcgwOnM1XmNjHJNLHqgSNF9xEbM13thKf4JDsTdreamnWS500CYxh9kKRg4cQmqDfDE5ryBTYfnENKX-xqcUcdhF_0sofyNY7ySEUjJrSNxg"/>
+<div>
+<p class="text-sm"><span class="font-medium">Sara Johnson</span> criou um novo espaço de trabalho</p>
+<p class="text-xs text-gray-500">há 15 minutos</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+<span class="material-icons text-gray-600 text-lg">cloud_done</span>
+</div>
+<div>
+<p class="text-sm">Backup do sistema concluído com sucesso</p>
+<p class="text-xs text-gray-500">há 1 hora</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<img alt="Avatar do usuário" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8Gxi3C1SJjI6RaIuVrl6DSP7gmST3YE_uZW9zgB5Jg0ZE0SdUgX1X32slOPgYAcGrn5lrxemOWKdphlaGwQjYLhrkEXlQrkz0orzyrwF0jFYQFkIMZrdg8WQTgo95Ry79FEEO1b0aMu3vw_8sdoocZ4dKz9icJSqJMnuJwQRlPbklJtk3UMs327fsitxfmdv2Nqv7zfNB3FsjpwyMn48YEy1zlgYih35kqli8MDKObzzbmWA2s-qCl3HFGySCoMUoZhGx-kafhw"/>
+<div>
+<p class="text-sm"><span class="font-medium">Marcos Davis</span> fez login de um novo dispositivo</p>
+<p class="text-xs text-gray-500">há 2 horas</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center">
+<span class="material-icons text-red-600 text-lg">security</span>
+</div>
+<div>
+<p class="text-sm">Alerta de segurança: Tentativas de login com falha detectadas</p>
+<p class="text-xs text-gray-500">há 3 horas</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<img alt="Avatar do usuário" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1rz_7E5-d8E5XgdGkPz7pMZfse0XCRimALlt3THq92U6jZZq3IoNxam1OkwEFU9VUGvoKSSsMihcdBj7_iP_x0538Z99KHHr1H89VWPZJiC-2MGQJ-Y-4-StwcGxkZeA0N0WINuMS3UZw8fzzWpXnY_uRRy_IEGnuGc9XcmYPhs7P1NAyK_OSHWumori_ZAwCG6E2W7gX9q7ghFZxM13rFBya3Rqws-xgjPnWAEyaKLxKAmlWiowy5dC-lUFLs_r6IEb8_uoDuw"/>
+<div>
+<p class="text-sm"><span class="font-medium">Emma Wilson</span> atualizou as configurações do dashboard</p>
+<p class="text-xs text-gray-500">há 4 horas</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<div class="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center">
+<span class="material-icons text-gray-600 text-lg">storage</span>
+</div>
+<div>
+<p class="text-sm">Manutenção do banco de dados agendada</p>
+<p class="text-xs text-gray-500">há 5 horas</p>
+</div>
+</div>
+<div class="flex items-start space-x-3">
+<img alt="Avatar do usuário" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFkcUFp5KhmNR4Go5PuF62NwYsenId59ch5gAz_wsku9wjbayTfvHADOJAW3_Cf0Th_BeeICbwRFzV896svkQ3jAtcxZETqmmyMLzJniB8GyLpCLtf7qn8TMPqTqUg5w0iIAbqgT4IrqpBqLoZ0YfLEpMOowO1Ds49RfjOXbigCWKl33n41zLTqDL32LbV2gCStLtjzmi_1wkM-BEJ3c5kJu81QAo2W0DkceB5zRB9G5PZa1ZyhtMRGl9PFRTGfhYvcU5Jqi3CTA"/>
+<div>
+<p class="text-sm"><span class="font-medium">Alex Chen</span> exportou relatórios mensais</p>
+<p class="text-xs text-gray-500">há 6 horas</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<footer class="bg-white border-t mt-auto">
+<div class="container mx-auto px-6 py-4 flex justify-between items-center">
+<p class="text-sm text-gray-600">Mostrando 1-50 de 1.247 registros de atividades</p>
+<div class="flex items-center space-x-2">
+<button class="p-2 rounded hover:bg-gray-100 disabled:opacity-50" disabled="">
+<span class="material-icons">chevron_left</span>
+</button>
+<button class="px-4 py-2 rounded bg-gray-200 text-gray-800 font-medium">1</button>
+<button class="px-4 py-2 rounded hover:bg-gray-100">2</button>
+<button class="px-4 py-2 rounded hover:bg-gray-100">3</button>
+<span class="text-gray-500">...</span>
+<button class="px-4 py-2 rounded hover:bg-gray-100">25</button>
+<button class="p-2 rounded hover:bg-gray-100">
+<span class="material-icons">chevron_right</span>
+</button>
+</div>
+</div>
+</footer>
+</div>
+
+</body></html>

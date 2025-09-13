@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Roboto', sans-serif;
+  }
+  
+  body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+@layer components {
+  .kanban-column {
+    min-width: 300px;
+  }
+  
+  @media (max-width: 768px) {
+    .kanban-column {
+      min-width: 280px;
+    }
+  }
+}

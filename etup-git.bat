@@ -1,0 +1,2 @@
+[33mc2d256d5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m salvando dados
+[33m2649133d[m first commit
