@@ -92,14 +92,14 @@ export default function UserProfileModal({ isOpen, onClose, currentUser, onSave 
       
       {/* Modal */}
       <div className="flex min-h-full items-center justify-center p-4">
-        <div className="relative w-full max-w-md transform overflow-hidden rounded-2xl bg-white shadow-2xl transition-all">
+        <div className="relative w-full max-w-md transform overflow-hidden rounded-2xl bg-white dark:bg-dark-card shadow-2xl transition-all border dark:border-dark-border">
           {/* Header */}
           <div className="bg-gradient-to-r from-blue-500 to-purple-600 px-6 py-4">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-white">Perfil do Usuário</h3>
               <button
                 onClick={onClose}
-                className="rounded-full p-1 text-white hover:bg-white hover:bg-opacity-20 transition-colors"
+                className="rounded-full p-1 text-white hover:bg-white hover:bg-opacity-20 dark:hover:bg-dark-surface dark:hover:bg-opacity-50 transition-colors"
               >
                 <span className="material-icons">close</span>
               </button>
@@ -107,12 +107,12 @@ export default function UserProfileModal({ isOpen, onClose, currentUser, onSave 
           </div>
 
           {/* Body */}
-          <div className="p-6 space-y-6">
+          <div className="p-6 space-y-6 bg-white dark:bg-dark-card transition-colors">
             {/* Avatar Section */}
             <div className="text-center">
               <div className="relative inline-block">
                 {/* Avatar Container - Fixed circular container */}
-                <div className="w-20 h-20 rounded-full overflow-hidden bg-gray-200 border-4 border-gray-200 shadow-lg">
+                <div className="w-20 h-20 rounded-full overflow-hidden bg-gray-200 dark:bg-dark-surface border-4 border-gray-200 dark:border-dark-border shadow-lg">
                   <img
                     src={getCurrentAvatar()}
                     alt="Avatar"
@@ -135,27 +135,27 @@ export default function UserProfileModal({ isOpen, onClose, currentUser, onSave 
                   <span className="material-icons text-white opacity-0 hover:opacity-100">edit</span>
                 </div>
               </div>
-              <p className="mt-2 text-sm text-gray-600">Clique para alterar sua foto</p>
+              <p className="mt-2 text-sm text-gray-600 dark:text-dark-muted transition-colors">Clique para alterar sua foto</p>
             </div>
 
             {/* Avatar Tabs */}
-            <div className="flex border-b border-gray-200">
+            <div className="flex border-b border-gray-200 dark:border-dark-border">
               <button
                 onClick={() => setActiveTab('predefined')}
-                className={`flex-1 py-2 px-4 text-sm font-medium ${
+                className={`flex-1 py-2 px-4 text-sm font-medium transition-colors ${
                   activeTab === 'predefined'
                     ? 'border-b-2 border-blue-500 text-blue-600'
-                    : 'text-gray-500 hover:text-gray-700'
+                    : 'text-gray-500 dark:text-dark-muted hover:text-gray-700 dark:hover:text-dark-text'
                 }`}
               >
                 Avatars
               </button>
               <button
                 onClick={() => setActiveTab('upload')}
-                className={`flex-1 py-2 px-4 text-sm font-medium ${
+                className={`flex-1 py-2 px-4 text-sm font-medium transition-colors ${
                   activeTab === 'upload'
                     ? 'border-b-2 border-blue-500 text-blue-600'
-                    : 'text-gray-500 hover:text-gray-700'
+                    : 'text-gray-500 dark:text-dark-muted hover:text-gray-700 dark:hover:text-dark-text'
                 }`}
               >
                 Upload
@@ -170,7 +170,7 @@ export default function UserProfileModal({ isOpen, onClose, currentUser, onSave 
                     key={index}
                     onClick={() => handleAvatarSelect(avatar)}
                     className={`relative w-16 h-16 rounded-full overflow-hidden border-2 hover:border-blue-500 transition-all ${
-                      selectedAvatar === avatar ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200'
+                      selectedAvatar === avatar ? 'border-blue-500 ring-2 ring-blue-200' : 'border-gray-200 dark:border-dark-border'
                     }`}
                   >
                     <img src={avatar} alt={`Avatar ${index + 1}`} className="w-full h-full object-cover" />
@@ -190,11 +190,11 @@ export default function UserProfileModal({ isOpen, onClose, currentUser, onSave 
                 />
                 <button
                   onClick={() => fileInputRef.current?.click()}
-                  className="w-full p-4 border-2 border-dashed border-gray-300 rounded-lg hover:border-blue-500 transition-colors"
+                  className="w-full p-4 border-2 border-dashed border-gray-300 dark:border-dark-border rounded-lg hover:border-blue-500 transition-colors"
                 >
-                  <span className="material-icons text-gray-400 text-4xl">cloud_upload</span>
-                  <p className="mt-2 text-sm text-gray-600">Clique para selecionar uma imagem</p>
-                  <p className="text-xs text-gray-400">PNG, JPG até 5MB</p>
+                  <span className="material-icons text-gray-400 dark:text-dark-muted text-4xl">cloud_upload</span>
+                <p className="mt-2 text-sm text-gray-600 dark:text-dark-muted">Clique para selecionar uma imagem</p>
+                <p className="text-xs text-gray-400 dark:text-dark-muted">PNG, JPG até 5MB</p>
                 </button>
               </div>
             )}
@@ -202,7 +202,7 @@ export default function UserProfileModal({ isOpen, onClose, currentUser, onSave 
             {/* Form Fields */}
             <div className="space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
+                <label className="block text-sm font-medium text-gray-700 dark:text-dark-text mb-1">
                   Nome completo
                 </label>
                 <input
@@ -210,38 +210,38 @@ export default function UserProfileModal({ isOpen, onClose, currentUser, onSave 
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
-                    errors.name ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                      errors.name ? 'border-red-500' : 'border-gray-300 dark:border-dark-border'
+                    }`}
                   placeholder="Digite seu nome completo"
                 />
                 {errors.name && <p className="text-sm text-red-600 mt-1">{errors.name}</p>}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Email
-                </label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-dark-text mb-1">
+                    E-mail
+                  </label>
                 <input
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className={`w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${
-                    errors.email ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                      errors.email ? 'border-red-500' : 'border-gray-300 dark:border-dark-border'
+                    }`}
                   placeholder="seu@email.com"
                 />
                 {errors.email && <p className="text-sm text-red-600 mt-1">{errors.email}</p>}
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Cargo
-                </label>
+                  <label className="block text-sm font-medium text-gray-700 dark:text-dark-text mb-1">
+                    Cargo
+                  </label>
                 <input
                   type="text"
                   value={formData.role}
                   onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 dark:border-dark-border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                   placeholder="Seu cargo na empresa"
                 />
               </div>
@@ -249,10 +249,10 @@ export default function UserProfileModal({ isOpen, onClose, currentUser, onSave 
           </div>
 
           {/* Footer */}
-          <div className="bg-gray-50 px-6 py-4 flex justify-end space-x-3">
+          <div className="bg-gray-50 dark:bg-dark-surface px-6 py-4 flex justify-end space-x-3">
             <button
               onClick={onClose}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+              className="px-4 py-2 text-sm font-medium text-gray-700 dark:text-dark-text bg-white dark:bg-dark-card border border-gray-300 dark:border-dark-border rounded-lg hover:bg-gray-50 dark:hover:bg-dark-surface transition-colors"
             >
               Cancelar
             </button>

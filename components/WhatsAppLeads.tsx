@@ -59,9 +59,9 @@ export default function WhatsAppLeads({
   ]
 
   const CardContent = () => (
-    <div className="bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm hover:shadow-md dark:shadow-lg transition-all duration-300">
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-lg font-semibold text-gray-700">Leads do WhatsApp</h3>
+        <h3 className="text-lg font-semibold text-gray-700 dark:text-dark-text">Leads do WhatsApp</h3>
         <i className="fab fa-whatsapp text-2xl text-green-500"></i>
       </div>
       
@@ -69,10 +69,10 @@ export default function WhatsAppLeads({
         {leadStatuses.map((status, index) => (
           <div key={index} className="flex items-center justify-between">
             <div>
-              <p className="font-medium text-gray-700">{status.title}</p>
-              <p className="text-xs text-gray-500">{status.description}</p>
+              <p className="font-medium text-gray-700 dark:text-dark-text">{status.title}</p>
+              <p className="text-xs text-gray-500 dark:text-dark-muted">{status.description}</p>
             </div>
-            <p className={`text-lg font-bold ${status.color || 'text-gray-900'}`}>
+            <p className={`text-lg font-bold ${status.color || 'text-gray-900 dark:text-dark-text'}`}>
               {status.count}
             </p>
           </div>
@@ -80,9 +80,9 @@ export default function WhatsAppLeads({
       </div>
       
       {showLinkToLeads && (
-        <div className="mt-4 pt-4 border-t border-gray-100">
+        <div className="mt-4 pt-4 border-t border-gray-100 dark:border-dark-border">
           <div className="flex items-center justify-center">
-            <span className="text-xs text-blue-600 hover:text-blue-800 transition-colors flex items-center">
+            <span className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 transition-colors flex items-center">
               <span className="material-icons text-sm mr-1">launch</span>
               Ver todos os leads
             </span>

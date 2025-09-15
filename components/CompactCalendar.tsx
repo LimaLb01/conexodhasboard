@@ -163,7 +163,7 @@ export default function CompactCalendar({ onDateChange, className = '' }: Compac
       {/* Ícone de calendário compacto */}
       <button
         onClick={() => setIsCalendarOpen(!isCalendarOpen)}
-        className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors group"
+        className="flex items-center space-x-2 text-gray-600 dark:text-dark-muted hover:text-gray-900 dark:hover:text-dark-text transition-colors group"
         title="Alterar data"
       >
         <span className="material-icons text-lg group-hover:scale-110 transition-transform">
@@ -177,32 +177,32 @@ export default function CompactCalendar({ onDateChange, className = '' }: Compac
       {/* Modal do calendário */}
       {isCalendarOpen && (
         <div className="absolute top-full right-0 mt-2 z-50">
-          <div className="bg-white rounded-lg shadow-xl border border-gray-200 p-4 w-72 animate-in slide-in-from-top-2 duration-200">
+          <div className="bg-white dark:bg-dark-card rounded-lg shadow-xl border border-gray-200 dark:border-dark-border p-4 w-72 animate-in slide-in-from-top-2 duration-200 transition-colors">
             {/* Header do calendário */}
             <div className="flex items-center justify-between mb-4">
               <button
                 onClick={() => navigateMonth('prev')}
-                className="p-1 hover:bg-gray-100 rounded-lg transition-colors"
+                className="p-1 hover:bg-gray-100 dark:hover:bg-dark-surface rounded-lg transition-colors"
               >
-                <span className="material-icons text-gray-600">chevron_left</span>
+                <span className="material-icons text-gray-600 dark:text-dark-muted">chevron_left</span>
               </button>
               
-              <h3 className="text-lg font-semibold text-gray-900">
+              <h3 className="text-lg font-semibold text-gray-900 dark:text-dark-text">
                 {months[viewMonth]} {viewYear}
               </h3>
               
               <button
                 onClick={() => navigateMonth('next')}
-                className="p-1 hover:bg-gray-100 rounded-lg transition-colors"
+                className="p-1 hover:bg-gray-100 dark:hover:bg-dark-surface rounded-lg transition-colors"
               >
-                <span className="material-icons text-gray-600">chevron_right</span>
+                <span className="material-icons text-gray-600 dark:text-dark-muted">chevron_right</span>
               </button>
             </div>
 
             {/* Dias da semana */}
             <div className="grid grid-cols-7 gap-1 mb-2">
               {daysOfWeek.map((day, index) => (
-                <div key={index} className="text-center text-xs font-medium text-gray-500 py-2">
+                <div key={index} className="text-center text-xs font-medium text-gray-500 dark:text-dark-muted py-2 transition-colors">
                   {day}
                 </div>
               ))}
@@ -215,12 +215,12 @@ export default function CompactCalendar({ onDateChange, className = '' }: Compac
                   {day ? (
                     <button
                       onClick={() => handleDayClick(day)}
-                      className={`w-full h-full flex items-center justify-center text-sm rounded-lg transition-all hover:bg-gray-100 ${
+                      className={`w-full h-full flex items-center justify-center text-sm rounded-lg transition-all hover:bg-gray-100 dark:hover:bg-dark-surface ${
                         isSelected(day)
-                          ? 'bg-blue-600 text-white hover:bg-blue-700'
+                          ? 'bg-blue-600 dark:bg-blue-600 text-white hover:bg-blue-700 dark:hover:bg-blue-700'
                           : isToday(day)
-                          ? 'bg-blue-100 text-blue-600 font-semibold'
-                          : 'text-gray-700'
+                          ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 font-semibold'
+                          : 'text-gray-700 dark:text-dark-text'
                       }`}
                     >
                       {day}
@@ -233,17 +233,17 @@ export default function CompactCalendar({ onDateChange, className = '' }: Compac
             </div>
 
             {/* Footer com botões */}
-            <div className="flex items-center justify-between pt-3 border-t border-gray-100">
+            <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-dark-border transition-colors">
               <button
                 onClick={goToToday}
-                className="px-3 py-1.5 text-sm bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg transition-colors"
+                className="px-3 py-1.5 text-sm bg-blue-50 dark:bg-blue-900/30 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-blue-600 dark:text-blue-400 rounded-lg transition-colors"
               >
                 Hoje
               </button>
               
               <button
                 onClick={() => setIsCalendarOpen(false)}
-                className="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-lg transition-colors"
+                className="px-3 py-1.5 text-sm bg-gray-100 dark:bg-dark-surface hover:bg-gray-200 dark:hover:bg-dark-border text-gray-700 dark:text-dark-text rounded-lg transition-colors"
               >
                 Fechar
               </button>

@@ -36,17 +36,17 @@ const LeadCard: React.FC<LeadCardProps> = ({ lead, onClick }) => {
 
   return (
     <div 
-      className={`bg-white p-4 rounded-lg shadow-sm border-l-4 ${getBorderColor(lead.status)} cursor-pointer hover:shadow-md transition-shadow`}
+      className={`bg-white dark:bg-dark-card p-4 rounded-lg shadow-sm border-l-4 ${getBorderColor(lead.status)} cursor-pointer hover:shadow-md dark:hover:shadow-lg transition-all border dark:border-dark-border`}
       onClick={onClick}
     >
-      <p className="font-semibold text-gray-900">{lead.name}</p>
-      <p className="text-sm text-gray-600">{lead.phone}</p>
+      <p className="font-semibold text-gray-900 dark:text-dark-text transition-colors">{lead.name}</p>
+      <p className="text-sm text-gray-600 dark:text-dark-muted transition-colors">{lead.phone}</p>
       {lead.value && (
-        <p className={`text-sm font-medium mt-2 ${getValueColor(lead.status)}`}>
+        <p className={`text-sm font-medium mt-2 ${getValueColor(lead.status)} transition-colors`}>
           R$ {lead.value.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
         </p>
       )}
-      <p className="text-xs text-gray-400 mt-1">Entrada: {lead.entryDate}</p>
+      <p className="text-xs text-gray-400 dark:text-dark-muted mt-1 transition-colors">Entrada: {lead.entryDate}</p>
     </div>
   );
 };

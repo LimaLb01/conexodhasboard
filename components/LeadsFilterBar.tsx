@@ -50,24 +50,24 @@ const LeadsFilterBar: React.FC<LeadsFilterBarProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-lg p-4 shadow-sm mb-6">
+    <div className="bg-white dark:bg-dark-card rounded-lg p-4 shadow-sm dark:shadow-lg mb-6 border border-gray-200 dark:border-dark-border transition-colors">
       <div className="flex items-center space-x-4 flex-wrap">
         {/* Período de entrada com CompactCalendar */}
         <div className="flex items-center space-x-2 mb-2 md:mb-0">
-          <label className="text-sm font-medium text-gray-700">Período de entrada:</label>
+          <label className="text-sm font-medium text-gray-700 dark:text-dark-text">Período de entrada:</label>
           <div className="flex items-center space-x-2">
             <CompactCalendar onDateChange={handleDateChange} />
             {hasDateFilter && (
               <>
-                <span className="text-sm text-blue-600 bg-blue-50 px-2 py-1 rounded font-medium">
+                <span className="text-sm text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded font-medium transition-colors">
                   {selectedDateText}
                 </span>
                 <button
                   onClick={handleClearDateFilter}
-                  className="text-sm text-gray-500 hover:text-red-600 transition-colors flex items-center"
+                  className="text-sm text-gray-500 dark:text-dark-muted hover:text-red-600 dark:hover:text-red-400 transition-colors flex items-center"
                   title="Limpar filtro de data"
                 >
-                  <span className="material-icons text-sm">close</span>
+                  <span className="material-icons text-sm text-gray-500 dark:text-dark-muted">close</span>
                   <span className="ml-1">Ver todos</span>
                 </button>
               </>
@@ -77,11 +77,11 @@ const LeadsFilterBar: React.FC<LeadsFilterBarProps> = ({
 
         {/* Status Filter */}
         <div className="flex items-center space-x-2 mb-2 md:mb-0">
-          <label className="text-sm font-medium text-gray-700" htmlFor="status">
+          <label className="text-sm font-medium text-gray-700 dark:text-dark-text" htmlFor="status">
             Status:
           </label>
           <select
-            className="rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm"
+            className="rounded-md border-gray-300 dark:border-dark-border bg-white dark:bg-dark-surface text-gray-900 dark:text-dark-text shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm transition-colors"
             id="status"
             value={selectedStatus}
             onChange={handleStatusChange}
@@ -100,26 +100,26 @@ const LeadsFilterBar: React.FC<LeadsFilterBarProps> = ({
         <div className="flex-grow flex justify-end items-center space-x-4">
           <div className="relative w-full max-w-xs">
             <input
-              className="w-full rounded-md border-gray-300 shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm pl-10"
+              className="w-full rounded-md border-gray-300 dark:border-dark-border bg-white dark:bg-dark-surface text-gray-900 dark:text-dark-text shadow-sm focus:border-green-500 focus:ring-green-500 sm:text-sm pl-10 transition-colors"
               placeholder="Buscar por lead..."
               type="text"
               value={searchQuery}
               onChange={handleSearchChange}
             />
-            <span className="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="material-icons absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-dark-muted transition-colors">
               search
             </span>
           </div>
           
           {/* Contador de leads */}
           {filteredCount !== undefined && totalCount !== undefined && (
-            <div className="text-sm text-gray-600 whitespace-nowrap">
+            <div className="text-sm text-gray-600 dark:text-dark-muted whitespace-nowrap transition-colors">
               {filteredCount === totalCount ? (
-                <span className="font-medium">{totalCount} leads</span>
+                <span className="font-medium text-gray-900 dark:text-dark-text">{totalCount} leads</span>
               ) : (
                 <span>
-                  <span className="font-medium text-blue-600">{filteredCount}</span>
-                  <span className="text-gray-500"> de {totalCount} leads</span>
+                  <span className="font-medium text-blue-600 dark:text-blue-400">{filteredCount}</span>
+                  <span className="text-gray-500 dark:text-dark-muted"> de {totalCount} leads</span>
                 </span>
               )}
             </div>

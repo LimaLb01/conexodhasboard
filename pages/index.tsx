@@ -1,13 +1,14 @@
 import { GetServerSideProps } from 'next'
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import Layout from '../components/Layout'
 import StatsCard from '../components/StatsCard'
 import EventsTable from '../components/EventsTable'
 import ActivityFeed from '../components/ActivityFeed'
 import CommercialCard from '../components/CommercialCard'
+import MonthYearFilter from '../components/MonthYearFilter.js'
 
 interface SelectedDate {
-  day: number
   month: number
   year: number
 }
@@ -40,7 +41,6 @@ interface DashboardProps {
 export default function Dashboard({ stats, eventos, atividades }: DashboardProps) {
   const today = new Date()
   const [selectedDate, setSelectedDate] = useState<SelectedDate>({
-    day: today.getDate(),
     month: today.getMonth() + 1,
     year: today.getFullYear()
   })
@@ -50,24 +50,38 @@ export default function Dashboard({ stats, eventos, atividades }: DashboardProps
     atividades
   })
   const [isLoading, setIsLoading] = useState(false)
+  const [filterPortalContainer, setFilterPortalContainer] = useState<Element | null>(null)
+  
+  // Efeito para encontrar o container do filtro no cabeçalho
+  useEffect(() => {
+    const container = document.getElementById('month-year-filter-container')
+    if (container) {
+      setFilterPortalContainer(container)
+    }
+  }, [])
+  
+  // Função para lidar com a mudança de mês/ano
+  const handleDateChange = (month: number, year: number) => {
+    filterDataByDate({ month, year });
+  }
 
-  // Função para simular filtragem de dados baseado na data específica
+  // Função para simular filtragem de dados baseado no mês/ano específico
   const filterDataByDate = useCallback((date: SelectedDate) => {
     setIsLoading(true)
     setSelectedDate(date)
     
     // Simular delay de API
     setTimeout(() => {
-      // Aqui você faria a filtragem real dos dados baseado na data específica
+      // Aqui você faria a filtragem real dos dados baseado no mês/ano específico
       // Por enquanto, vamos simular baseado na data selecionada
       
-      // Gerar um multiplicador baseado na data (simulação)
-      const dayOfYear = new Date(date.year, date.month - 1, date.day).getTime()
+      // Gerar um multiplicador baseado no mês/ano (simulação)
+      const monthOfYear = new Date(date.year, date.month - 1, 1).getTime()
       const baseTime = new Date(today.getFullYear(), 0, 1).getTime()
-      const dayIndex = Math.floor((dayOfYear - baseTime) / (1000 * 60 * 60 * 24))
+      const monthIndex = Math.floor((monthOfYear - baseTime) / (1000 * 60 * 60 * 24 * 30))
       
-      // Multiplicador baseado no dia do ano (simulação realista)
-      const multiplier = 0.8 + (Math.sin(dayIndex / 30) * 0.3) + (Math.random() * 0.2)
+      // Multiplicador baseado no mês do ano (simulação realista)
+      const multiplier = 0.8 + (Math.sin(monthIndex) * 0.3) + (Math.random() * 0.2)
       
       const newStats = {
         receita: { 
@@ -89,9 +103,10 @@ export default function Dashboard({ stats, eventos, atividades }: DashboardProps
         }
       }
 
-      // Filtrar eventos e atividades baseado na data específica (simulado)
-      // Simular eventos diferentes baseado no dia da semana
-      const dayOfWeek = new Date(date.year, date.month - 1, date.day).getDay()
+      // Filtrar eventos e atividades baseado no mês/ano específico
+      // Simular eventos diferentes baseado no mês
+      const firstDayOfMonth = new Date(date.year, date.month - 1, 1)
+      const dayOfWeek = firstDayOfMonth.getDay()
       const filteredEventos = eventos.slice(0, Math.max(1, dayOfWeek))
 
       // Simular atividades diferentes baseado na data
@@ -134,25 +149,25 @@ export default function Dashboard({ stats, eventos, atividades }: DashboardProps
               conversao={filteredData.stats.comercial.conversao}
             />
             
-            <div className="bg-white p-6 rounded-lg shadow-sm cursor-pointer hover:shadow-lg transition-shadow">
+            <div className="bg-white p-6 rounded-lg shadow-sm cursor-pointer hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <div className="flex justify-between items-start mb-4">
-                <h3 className="text-lg font-semibold text-gray-700">Gestão de Espaços</h3>
-                <span className="material-icons text-purple-500">event_seat</span>
+                <h3 className="text-lg font-semibold text-gray-700 transition-colors duration-200">Gestão de Espaços</h3>
+                <span className="material-icons text-purple-500 transition-transform duration-200 hover:scale-110">event_seat</span>
               </div>
               <div className="space-y-4">
-                <div>
+                <div className="transition-all duration-200 hover:translate-x-1">
                   <p className="text-sm text-gray-500">Eventos Agendados</p>
-                  <p className="text-2xl font-bold">{filteredData.stats.espacos.agendados}</p>
+                  <p className="text-2xl font-bold transition-all duration-300">{filteredData.stats.espacos.agendados}</p>
                 </div>
-                <div>
+                <div className="transition-all duration-200 hover:translate-x-1">
                   <p className="text-sm text-gray-500">Eventos Realizados</p>
-                  <p className="text-2xl font-bold">{filteredData.stats.espacos.realizados}</p>
+                  <p className="text-2xl font-bold transition-all duration-300">{filteredData.stats.espacos.realizados}</p>
                 </div>
-                <div>
+                <div className="transition-all duration-200 hover:translate-x-1">
                   <p className="text-sm text-gray-500">Experiência do Cliente</p>
                   <div className="flex items-center">
-                    <p className="text-2xl font-bold mr-2">{filteredData.stats.espacos.experiencia}</p>
-                    <span className="material-icons text-yellow-500">star</span>
+                    <p className="text-2xl font-bold mr-2 transition-all duration-300">{filteredData.stats.espacos.experiencia}</p>
+                    <span className="material-icons text-yellow-500 transition-transform duration-200 hover:scale-110">star</span>
                   </div>
                 </div>
               </div>
@@ -163,13 +178,25 @@ export default function Dashboard({ stats, eventos, atividades }: DashboardProps
         </div>
 
         <div className="space-y-6">
+          {/* Filtro de mês/ano movido para o cabeçalho */}
+          {filterPortalContainer && createPortal(
+            <MonthYearFilter 
+              onDateChange={(date) => filterDataByDate(date)}
+              className="flex items-center"
+            />,
+            filterPortalContainer
+          )}
+          
           {/* Loading overlay */}
           <div className="relative">
             {isLoading && (
-              <div className="absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center z-10 rounded-lg">
-                <div className="flex items-center space-x-2">
-                  <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-                  <span className="text-sm text-gray-600">Atualizando dados...</span>
+              <div className="absolute inset-0 bg-white bg-opacity-90 backdrop-blur-sm flex items-center justify-center z-10 rounded-lg animate-in fade-in duration-300">
+                <div className="flex flex-col items-center space-y-3 p-4">
+                  <div className="relative">
+                    <div className="animate-spin rounded-full h-8 w-8 border-2 border-blue-200"></div>
+                    <div className="animate-spin rounded-full h-8 w-8 border-2 border-blue-600 border-t-transparent absolute top-0 left-0"></div>
+                  </div>
+                  <span className="text-sm text-gray-600 animate-pulse">Atualizando dados...</span>
                 </div>
               </div>
             )}

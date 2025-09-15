@@ -109,16 +109,16 @@ export default function Leads({ initialData }: LeadsProps) {
             {/* Header Section */}
             <div className="flex justify-between items-center mb-4">
               <div>
-                <Link href="/comercial" className="flex items-center text-sm text-gray-500 hover:text-gray-700 mb-2 transition-colors">
+                <Link href="/comercial" className="flex items-center text-sm text-gray-500 dark:text-dark-muted hover:text-gray-700 dark:hover:text-dark-text mb-2 transition-colors">
                   <span className="material-icons text-base mr-1">arrow_back_ios</span>
                   Voltar para Comercial
                 </Link>
-                <h2 className="text-2xl font-bold text-gray-800">Leads do WhatsApp</h2>
-                <p className="text-gray-600">Gerencie o fluxo de leads recebidos pelo WhatsApp.</p>
+                <h2 className="text-2xl font-bold text-gray-800 dark:text-dark-text">Leads do WhatsApp</h2>
+                <p className="text-gray-600 dark:text-dark-muted">Gerencie o fluxo de leads recebidos pelo WhatsApp.</p>
               </div>
               <div className="flex items-center space-x-2">
                 <button
-                  className="flex items-center bg-green-500 text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors"
+                  className="flex items-center bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors shadow-sm hover:shadow-md"
                   onClick={handleAddNewLead}
                 >
                   <i className="fab fa-whatsapp mr-2"></i>
@@ -140,10 +140,10 @@ export default function Leads({ initialData }: LeadsProps) {
             {/* Loading Overlay */}
             {isLoading && (
               <div className="relative">
-                <div className="absolute inset-0 bg-white bg-opacity-75 flex items-center justify-center z-10 rounded-lg">
+                <div className="absolute inset-0 bg-white dark:bg-dark-card bg-opacity-75 dark:bg-opacity-90 flex items-center justify-center z-10 rounded-lg transition-colors">
                   <div className="flex items-center space-x-2">
                     <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-600"></div>
-                    <span className="text-sm text-gray-600">Aplicando filtros...</span>
+                    <span className="text-sm text-gray-600 dark:text-dark-muted">Aplicando filtros...</span>
                   </div>
                 </div>
               </div>

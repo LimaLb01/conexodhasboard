@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useTheme } from '../contexts/ThemeContext'
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -31,6 +32,7 @@ interface SalesFunnelChartProps {
 export default function SalesFunnelChart({ 
   data = { visitantes: 1200, leads: 350, oportunidades: 78, clientes: 18 } 
 }: SalesFunnelChartProps) {
+  const { isDark } = useTheme()
   const chartData = {
     labels: ['Visitantes', 'Leads', 'Oportunidades', 'Clientes'],
     datasets: [
@@ -71,7 +73,7 @@ export default function SalesFunnelChart({
           size: 16,
           weight: 'bold'
         },
-        color: '#374151'
+        color: isDark ? '#E5E7EB' : '#374151'
       },
       tooltip: {
         backgroundColor: 'rgba(0, 0, 0, 0.8)',
@@ -90,10 +92,10 @@ export default function SalesFunnelChart({
       x: {
         beginAtZero: true,
         grid: {
-          color: 'rgba(107, 114, 128, 0.1)'
+          color: isDarkMode ? 'rgba(156, 163, 175, 0.2)' : 'rgba(107, 114, 128, 0.1)'
         },
         ticks: {
-          color: '#6B7280',
+          color: isDarkMode ? '#9CA3AF' : '#6B7280',
           callback: function(value: any) {
             return value.toLocaleString('pt-BR')
           }
@@ -104,7 +106,7 @@ export default function SalesFunnelChart({
           display: false
         },
         ticks: {
-          color: '#374151',
+          color: isDarkMode ? '#E5E7EB' : '#374151',
           font: {
             weight: '500'
           }
@@ -118,8 +120,8 @@ export default function SalesFunnelChart({
   }
 
   return (
-    <div className="bg-white p-6 rounded-lg shadow-sm">
-      <h3 className="text-lg font-semibold mb-4 text-gray-700">Funil de Vendas</h3>
+    <div className="bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm dark:shadow-lg transition-all duration-300">
+      <h3 className="text-lg font-semibold mb-4 text-gray-700 dark:text-dark-text">Funil de Vendas</h3>
       <div className="h-80">
         <Bar data={chartData} options={options} />
       </div>

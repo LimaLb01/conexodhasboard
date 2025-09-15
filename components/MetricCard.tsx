@@ -30,22 +30,22 @@ export default function MetricCard({
 }: MetricCardProps) {
   return (
     <div 
-      className={`bg-white p-6 rounded-lg shadow-sm hover:shadow-md transition-shadow ${
+      className={`bg-white dark:bg-dark-card p-6 rounded-lg shadow-sm hover:shadow-md dark:hover:shadow-lg transition-all border dark:border-dark-border ${
         onClick ? 'cursor-pointer' : ''
       } ${className}`}
       onClick={onClick}
     >
       <div className="flex justify-between items-start mb-4">
-        <h3 className="text-lg font-semibold text-gray-700">{title}</h3>
+        <h3 className="text-lg font-semibold text-gray-700 dark:text-dark-text transition-colors">{title}</h3>
         <span className={`material-icons text-2xl ${iconColor}`}>
           {icon}
         </span>
       </div>
       
-      <p className="text-4xl font-bold text-gray-900">{value}</p>
+      <p className="text-4xl font-bold text-gray-900 dark:text-dark-text transition-colors">{value}</p>
       
       {subtitle && (
-        <p className="text-sm text-gray-500 mt-2">{subtitle}</p>
+        <p className="text-sm text-gray-500 dark:text-dark-muted mt-2 transition-colors">{subtitle}</p>
       )}
       
       {trend && (
@@ -58,7 +58,7 @@ export default function MetricCard({
       )}
       
       {progress && (
-        <div className="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+        <div className="w-full bg-gray-200 dark:bg-dark-border rounded-full h-2.5 mt-2">
           <div 
             className={`h-2.5 rounded-full ${progress.color}`}
             style={{ width: `${progress.percentage}%` }}

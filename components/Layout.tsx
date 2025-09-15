@@ -17,7 +17,7 @@ export default function Layout({ children, title = "Dashboard Conexo", descripti
         <meta name="description" content={description} />
         <link rel="icon" href="/favicon.ico" />
       </Head>
-      <div className="min-h-screen flex flex-col">
+      <div className="min-h-screen flex flex-col bg-gray-50 dark:bg-dark-bg transition-colors">
         <Header />
         <main className="flex-grow container mx-auto px-6 py-8">
           {children}
